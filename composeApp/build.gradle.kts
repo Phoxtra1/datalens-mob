@@ -32,6 +32,9 @@ kotlin {
             implementation(compose.ui)
             implementation(compose.components.resources)
         }
+        androidMain.dependencies {
+            implementation("androidx.activity:activity-compose:1.9.3")
+        }
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
