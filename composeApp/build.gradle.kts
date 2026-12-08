@@ -1,4 +1,11 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.multiplatform")
+    id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.compose")
+}
+
 import java.util.Properties
 
 val localProperties = Properties().apply {
@@ -6,13 +13,6 @@ val localProperties = Properties().apply {
     if (localFile.exists()) localFile.inputStream().use { load(it) }
 }
 val supabasePublishableKey = localProperties.getProperty("SUPABASE_PUBLISHABLE_KEY", "")
-
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.multiplatform")
-    id("org.jetbrains.kotlin.plugin.compose")
-    id("org.jetbrains.compose")
-}
 
 kotlin {
     androidTarget {
