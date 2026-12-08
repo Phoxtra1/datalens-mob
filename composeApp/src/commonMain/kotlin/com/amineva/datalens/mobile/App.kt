@@ -22,6 +22,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+import org.jetbrains.compose.ui.tooling.preview.Preview
+
 private val Midnight = Color(0xFF101827)
 private val Panel = Color(0xFF1B2738)
 private val Muted = Color(0xFF9AA9BA)
@@ -137,4 +139,11 @@ private fun FeatureCard(title: String, description: String) {
         Text(title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Text(description, color = Muted, fontSize = 12.sp)
     }
+}
+
+
+@Preview
+@Composable
+private fun DataLensDashboardPreview() {
+    DataLensApp()
 }
