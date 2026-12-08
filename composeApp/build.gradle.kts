@@ -1,12 +1,12 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.multiplatform")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.compose")
 }
-
-import java.util.Properties
 
 val localProperties = Properties().apply {
     val localFile = rootProject.file("local.properties")
@@ -63,7 +63,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
-        buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\\"${supabasePublishableKey}\\"")
+        buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"" + supabasePublishableKey + "\"")
     }
 
     buildTypes {
