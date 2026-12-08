@@ -23,10 +23,10 @@ Provide the Supabase **publishable/anon key** locally as `SUPABASE_PUBLISHABLE_K
 For local Android Studio builds, add this to the project's untracked `local.properties` file:
 
 ```properties
-supabase.publishableKey=YOUR_SUPABASE_PUBLISHABLE_KEY
+SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 ```
 
-The application reads the key through the Gradle build configuration. Do not commit real credentials or private secrets. The publishable key is intended for client use, but database access must still be protected by Supabase Auth and Row Level Security.
+The Android Gradle build reads this value from the root `local.properties` file and exposes it as a client-only BuildConfig value. An empty value is allowed for UI preview, but backend requests must not be made until the key is configured. Do not commit real credentials or private secrets. The publishable key is intended for client use, but database access must still be protected by Supabase Auth and Row Level Security.
 
 ## Project modules
 
@@ -43,4 +43,4 @@ Actual iOS compilation, signing and IPA generation require macOS and Xcode.
 
 ## Current implementation status
 
-This commit establishes the multiplatform project foundation and initial application shell. It does not claim that live monitoring, PDP collection, push notifications, or device-security actions are implemented. Those capabilities will be integrated only against supported APIs and verified platform permissions.
+The dashboard includes an Android Studio Compose Preview. Open `composeApp/src/commonMain/kotlin/com/amineva/datalens/mobile/App.kt` and use the editor's Preview/Design pane to inspect it. This commit establishes the multiplatform project foundation and initial application shell. It does not claim that live monitoring, PDP collection, push notifications, or device-security actions are implemented. Those capabilities will be integrated only against supported APIs and verified platform permissions.
